@@ -168,6 +168,31 @@
   .member p{font-size:14px;color:#aebfd6;margin-top:10px}
   .member.villain{background:linear-gradient(160deg,rgba(255,90,54,.22),rgba(5,7,12,.6));border-color:rgba(255,90,54,.3)}
 
+  /* STILLS / PHOTOS */
+  .still{position:relative;background:#0b0f18;border:1px solid rgba(207,233,255,.14);padding:10px 10px 0;box-shadow:0 24px 50px -20px rgba(0,0,0,.8);transition:transform .35s ease}
+  .still:hover{transform:translateY(-6px) rotate(-.4deg)}
+  .still .pic{position:relative;overflow:hidden;background:#000}
+  .still img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.05);transition:transform 1.2s ease}
+  .still:hover img{transform:scale(1.04)}
+  .still .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+  .still .tag{position:absolute;top:10px;left:10px;z-index:2;font-family:var(--cond);font-size:11px;letter-spacing:.25em;text-transform:uppercase;background:var(--amber);color:var(--ink);padding:4px 9px}
+  .still .tag.red{background:var(--ember);color:#fff}
+  .still figcaption{padding:12px 4px 14px}
+  .still figcaption b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;color:#fff;letter-spacing:.02em}
+  .still figcaption span{display:block;font-size:14px;color:#aebfd6;margin-top:6px}
+  .filmstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .filmstrip .pic{height:400px}
+  .filmstrip .wide{grid-column:span 2}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;max-width:820px}
+  .duo .pic{aspect-ratio:4/5}
+  .duo .still:nth-child(1){transform:rotate(-1.5deg)}
+  .duo .still:nth-child(2){transform:rotate(1.2deg);margin-top:30px}
+  .duo .still:hover{transform:translateY(-6px)}
+  .wardrobe{max-width:420px;margin:40px auto 0;transform:rotate(1.5deg)}
+  .wardrobe .pic{aspect-ratio:4/5}
+  .wardrobe img{object-position:center 30%}
+  .strip-holes{height:14px;margin:0 -10px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(207,233,255,.18) 10px 20px);opacity:.6}
+
   /* EXCUSES */
   .excuse-wrap{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
   .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -239,6 +264,12 @@
 
   @media (max-width:820px){
     .plot,.excuse-wrap{grid-template-columns:1fr}
+    .filmstrip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;margin-right:-20px;padding-right:20px;-webkit-overflow-scrolling:touch}
+    .filmstrip .still{scroll-snap-align:start}
+    .filmstrip .wide{grid-column:auto}
+    .filmstrip .pic{height:auto;aspect-ratio:4/5}
+    .duo{gap:14px}
+    .duo .still figcaption b{font-size:24px}
     .show{grid-template-columns:1fr;gap:10px}
     .ticket{grid-template-columns:1fr 96px}
     .ticket::before,.ticket::after{right:84px}
@@ -360,6 +391,20 @@
     </div>
   </section>
 
+
+  <!-- ============ FILMOGRAPHY ============ -->
+  <section id="filmography">
+    <div class="eyebrow reveal">Previously, from this cast</div>
+    <h2 class="reveal">A proven<br>track record</h2>
+    <p class="lede reveal">This crew has shown up for sand, swords, the end of the world and an alarming amount of cheese. Snow is the obvious next chapter.</p>
+    <div class="filmstrip">
+      <figure class="still wide reveal"><div class="pic"><img src="img/dunes-crew.jpg" alt="The crew on top of a giant sand dune above blue water" loading="lazy" style="object-position:center 72%"></div><figcaption><b>SAND MOVIE</b><span>Climbed a mountain made of sand, barefoot, for fun. A real one with chairlifts should be easy.</span></figcaption></figure>
+      <figure class="still reveal"><div class="pic"><img src="img/dunes-duo.jpg" alt="Two friends holding up rocks on a dune" loading="lazy" style="object-position:center 30%"></div><figcaption><b>ROCK MOVIE</b><span>Found rocks. Was thrilled. Imagine what powder will do.</span></figcaption></figure>
+      <figure class="still reveal"><div class="pic"><img src="img/renfaire.jpg" alt="Four friends in renaissance faire costumes" loading="lazy" style="object-position:center 25%"></div><figcaption><b>RENAISSANCE MOVIE</b><span>Wore corsets and carried a sword in July. Ski pants are a downgrade in difficulty.</span></figcaption></figure>
+      <figure class="still wide reveal"><div class="pic"><img src="img/apocalypse.jpg" alt="Edited photo of a friend standing in a flooded, ruined city" loading="lazy" style="object-position:30% center"></div><figcaption><b>APOCALYPSE MOVIE</b><span>Survived the end of the world. Can definitely survive Little Cottonwood traffic.</span></figcaption></figure>
+    </div>
+  </section>
+
   <!-- ============ PLOT ============ -->
   <section id="plot">
     <div class="plot">
@@ -409,6 +454,10 @@
       <div class="member reveal villain"><div class="emoji">🛋️</div><h3>The Couch</h3><div class="as">as The Villain</div><p>Soft. Seductive. Ruthless. Has claimed many Saturdays before this one.</p></div>
       <div class="member reveal"><div class="emoji">🍔</div><h3>Lodge Food</h3><div class="as">as The Reward</div><p>Overpriced and absolutely worth it after the third lap.</p></div>
     </div>
+    <div class="duo">
+      <figure class="still reveal"><span class="tag red">Deleted scene</span><div class="pic"><img src="img/couch.jpg" alt="Unimpressed selfie indoors against a purple wall" loading="lazy" style="object-position:center 40%"></div><figcaption><b>INDOOR SATURDAY</b><span>Test screening audiences hated this ending. It was cut. Do not make us film it again.</span></figcaption></figure>
+      <figure class="still reveal"><span class="tag">Craft services</span><div class="pic"><img src="img/craft-services.jpg" alt="A friend presenting a giant charcuterie spread" loading="lazy"></div><figcaption><b>CHEESE MOVIE</b><span>Proof this cast can commit to a project. Bring this energy to the lodge.</span></figcaption></figure>
+    </div>
   </section>
 
   <!-- ============ EXCUSE DESTROYER ============ -->
@@ -443,6 +492,7 @@
   <section id="ticket" class="ticket-sec">
     <div class="eyebrow reveal">Final scene</div>
     <h2 class="reveal">Your ticket<br>is waiting</h2>
+    <figure class="still wardrobe reveal"><span class="tag">Wardrobe dept.</span><div class="pic"><img src="img/boat.jpg" alt="A friend on a boat in giant purple shield sunglasses and a shirt covered in faces" loading="lazy"></div><figcaption><b>GOGGLES: APPROVED</b><span>The look is already there. All that's missing is a mountain under it.</span></figcaption></figure>
     <div class="ticket reveal">
       <div class="t-main">
         <div class="adm">ADMIT ONE</div>
