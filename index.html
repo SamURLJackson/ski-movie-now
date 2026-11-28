@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SKI MOVIE NOW</title>
-<meta name="description" content="A major motion picture starring Ian. Showing today only in Little and Big Cottonwood Canyon.">
+<meta name="description" content="A major motion picture starring Ian. Coffee flowing. Red snake coiling. Pants at risk.">
 <meta property="og:title" content="SKI MOVIE NOW">
-<meta property="og:description" content="A major motion picture starring Ian. Today only. No refunds on regret.">
+<meta property="og:description" content="A major motion picture starring Ian. Coffee flowing. Red snake coiling. Pants at risk.">
 <meta property="og:image" content="https://samurljackson.github.io/ski-movie-now/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -193,6 +193,30 @@
   .wardrobe img{object-position:center 30%}
   .strip-holes{height:14px;margin:0 -10px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(207,233,255,.18) 10px 20px);opacity:.6}
 
+  /* RED SNAKE TRACKER */
+  .tracker{margin-top:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+  .panel{border:1px solid rgba(255,90,54,.35);background:rgba(10,4,6,.7);padding:24px;position:relative;overflow:hidden}
+  .panel h3{font-family:var(--cond);font-weight:400;text-transform:uppercase;letter-spacing:.3em;font-size:13px;color:var(--muted)}
+  .bignum{font-family:var(--display);font-size:clamp(56px,9vw,88px);line-height:1;color:#ff3b2f;text-shadow:0 0 24px rgba(255,59,47,.55);margin-top:8px}
+  .bignum small{display:block;font-size:.34em;color:#ffb3ad;letter-spacing:.1em}
+  .road{position:relative;height:58px;margin-top:18px;background:#111;border-top:2px dashed #333;border-bottom:2px dashed #333;overflow:hidden}
+  .lights{position:absolute;inset:0;display:flex;align-items:center;gap:16px;padding-left:12px;animation:crawl 9s linear infinite;width:max-content}
+  .car{display:flex;gap:10px}
+  .car i{width:10px;height:6px;border-radius:2px;background:#ff2a1f;box-shadow:0 0 10px 3px rgba(255,42,31,.75);animation:brake 1.6s infinite}
+  .car:nth-child(3n) i{animation-delay:.4s}.car:nth-child(4n) i{animation-delay:.9s}
+  @keyframes brake{50%{opacity:.45;box-shadow:0 0 4px 1px rgba(255,42,31,.4)}}
+  @keyframes crawl{to{transform:translateX(-50%)}}
+  .stat{display:flex;justify-content:space-between;margin-top:14px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:#d9c2bf}
+  .stat b{color:#fff;font-weight:600}
+  .risk{font-family:var(--display);font-size:clamp(40px,6vw,60px);line-height:1;margin-top:10px;transition:color .4s}
+  .risk.low{color:#4bd37b}.risk.elev{color:var(--amber)}.risk.crit{color:var(--ember)}.risk.brown{color:#a0612a;animation:shake .5s infinite}
+  .riskbar{height:12px;margin-top:12px;background:rgba(255,255,255,.08);overflow:hidden}
+  .riskfill{height:100%;width:10%;background:linear-gradient(90deg,#4bd37b,var(--amber),var(--ember),#7a4a1e);transition:width .5s}
+  .cups{font-size:28px;margin-top:12px;min-height:36px;letter-spacing:4px}
+  .pour{margin-top:14px;font-size:20px;padding:12px 20px 9px}
+  .advice{margin-top:14px;font-size:14px;color:#d9c2bf;min-height:42px}
+  @media (max-width:820px){.tracker{grid-template-columns:1fr}}
+
   /* EXCUSES */
   .excuse-wrap{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
   .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -297,15 +321,16 @@
       <svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>
     </button>
     <div class="play-label">Play Trailer</div>
-    <div class="sound-hint">🔊 Sound on, Ian.</div>
+    <div class="sound-hint">🔊 Sound on, Ian. Cheeks clenched.</div>
   </div>
   <div id="trailer">
     <div class="flash" id="flash"></div>
     <div class="tline" data-t="0">In a world</div>
-    <div class="tline" data-t="2100">where the snow is falling</div>
-    <div class="tline" data-t="4200">and the couch is calling</div>
-    <div class="tline" data-t="6300">one man</div>
-    <div class="tline" data-t="8100">must make a choice</div>
+    <div class="tline" data-t="2100">where the coffee is flowing</div>
+    <div class="tline" data-t="4200">the red snake is coiling</div>
+    <div class="tline" data-t="6300">and Bill says you can't park there</div>
+    <div class="tline" data-t="8400">one man</div>
+    <div class="tline" data-t="10200">must hold it together</div>
     <div class="slam" id="slam">SKI<br>MOVIE<br>NOW<small>Starring Ian</small></div>
   </div>
   <button class="skip" id="skipBtn">Skip trailer ›</button>
@@ -341,7 +366,7 @@
     <div class="badge reveal"><i></i>Now playing · <span id="todayStr">today only</span></div>
     <h1 class="title reveal"><span>SKI MOVIE</span><span>NOW</span></h1>
     <div class="starring reveal">A film starring <b>Ian</b></div>
-    <p class="tagline reveal">The mountain is ready. The canyon is open. The only thing missing is you.</p>
+    <p class="tagline reveal">The coffee is flowing. The red snake is coiling. The Moonbeam bathroom is unlocked. The only thing missing is you.</p>
 
     <div class="reveal">
       <div class="countdown" id="countdown">
@@ -364,10 +389,10 @@
     <div class="rating reveal">
       <div class="r1">The following preview has been approved for</div>
       <div class="r2">ALL IANS</div>
-      <div class="r1">by the Society of People Who Would Rather Be Skiing</div>
+      <div class="r1">by the Society of People Currently Stuck in the Red Snake</div>
       <div class="r3">
         <div class="rbox">P</div>
-        <div class="rtext">Rated P for <b>Powder</b>. Contains intense face shots, strong lodge snacks, mild peer pressure and scenes of extreme fun.</div>
+        <div class="rtext">Rated P for <b>Powder, Pants (at risk) and Parking disputes</b>. Contains a medically concerning amount of coffee, a nine-mile red snake, one desperate sprint to the Moonbeam bathroom and a man named Bill.</div>
       </div>
     </div>
   </section>
@@ -375,19 +400,19 @@
   <!-- ============ REVIEWS ============ -->
   <section id="reviews">
     <div class="eyebrow reveal">Critics are losing it</div>
-    <h2 class="reveal">"The ski movie<br>of the season."</h2>
+    <h2 class="reveal">"A white-knuckle,<br>clenched-cheek thriller."</h2>
     <div class="reviews">
-      <div class="review reveal"><div class="stars">★★★★★</div><q>I laughed. I cried. I caught an edge.</q><cite>The Chairlift Gazette</cite></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><q>Ian's best performance since the last time he said yes.</q><cite>Reese, your friend</cite></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><q>Two poles way up.</q><cite>Lodge Fries Quarterly</cite></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><q>I laughed. I cried. I nearly crapped my pants in the red snake.</q><cite>The Chairlift Gazette</cite></div>
+      <div class="review reveal"><div class="stars">★☆☆☆☆</div><q>You can't park there.</q><cite>Bill</cite></div>
+      <div class="review reveal"><div class="stars">★★★☆☆</div><q>No worries if you guys can't make it. Some of us just plan ahead 🙂</q><cite>Ravi</cite></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><q>Three cups deep. Never felt more alive. Or more urgent.</q><cite>The Coffee</cite></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><q>I have seen things. Things I can never unsee.</q><cite>The Moonbeam Bathroom</cite></div>
       <div class="review reveal"><div class="stars">★☆☆☆☆</div><q>Honestly I'll miss him. Devastating.</q><cite>The Couch</cite></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><q>Thank you for not wasting me.</q><cite>Your Knees, while they still work</cite></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><q>You will not remember the Saturday you stayed home.</q><cite>Future Ian</cite></div>
     </div>
     <div class="laurels reveal">
       <div class="laurel"><svg viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg><div>Official selection<b>Sundance Couch Fest</b>Rejected</div><svg class="r" viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg></div>
-      <div class="laurel"><svg viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg><div>Winner<b>Best Saturday</b>of the Year</div><svg class="r" viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg></div>
-      <div class="laurel"><svg viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg><div>Nominee<b>Most Leftovers</b>Burned Off</div><svg class="r" viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg></div>
+      <div class="laurel"><svg viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg><div>Winner<b>Fastest Sprint</b>to the Moonbeam Bathroom</div><svg class="r" viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg></div>
+      <div class="laurel"><svg viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg><div>Nominee<b>Longest Red Snake</b>Little Cottonwood</div><svg class="r" viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg></div>
     </div>
   </section>
 
@@ -396,12 +421,12 @@
   <section id="filmography">
     <div class="eyebrow reveal">Previously, from this cast</div>
     <h2 class="reveal">A proven<br>track record</h2>
-    <p class="lede reveal">This crew has shown up for sand, swords, the end of the world and an alarming amount of cheese. Snow is the obvious next chapter.</p>
+    <p class="lede reveal">This crew has shown up for sand, swords, the apocalypse and an alarming amount of cheese. Most of them even made it to the bathroom in time. Snow is the obvious next chapter.</p>
     <div class="filmstrip">
-      <figure class="still wide reveal"><div class="pic"><img src="img/dunes-crew.jpg" alt="The crew on top of a giant sand dune above blue water" loading="lazy" style="object-position:center 72%"></div><figcaption><b>SAND MOVIE</b><span>Climbed a mountain made of sand, barefoot, for fun. A real one with chairlifts should be easy.</span></figcaption></figure>
-      <figure class="still reveal"><div class="pic"><img src="img/dunes-duo.jpg" alt="Two friends holding up rocks on a dune" loading="lazy" style="object-position:center 30%"></div><figcaption><b>ROCK MOVIE</b><span>Found rocks. Was thrilled. Imagine what powder will do.</span></figcaption></figure>
-      <figure class="still reveal"><div class="pic"><img src="img/renfaire.jpg" alt="Four friends in renaissance faire costumes" loading="lazy" style="object-position:center 25%"></div><figcaption><b>RENAISSANCE MOVIE</b><span>Wore corsets and carried a sword in July. Ski pants are a downgrade in difficulty.</span></figcaption></figure>
-      <figure class="still wide reveal"><div class="pic"><img src="img/apocalypse.jpg" alt="Edited photo of a friend standing in a flooded, ruined city" loading="lazy" style="object-position:30% center"></div><figcaption><b>APOCALYPSE MOVIE</b><span>Survived the end of the world. Can definitely survive Little Cottonwood traffic.</span></figcaption></figure>
+      <figure class="still wide reveal"><div class="pic"><img src="img/dunes-crew.jpg" alt="The crew on top of a giant sand dune above blue water" loading="lazy" style="object-position:center 72%"></div><figcaption><b>SAND MOVIE</b><span>Climbed a mountain of sand, barefoot. Nearest bathroom: three miles. Zero pants casualties. Absolute professionals.</span></figcaption></figure>
+      <figure class="still reveal"><div class="pic"><img src="img/dunes-duo.jpg" alt="Two friends holding up rocks on a dune" loading="lazy" style="object-position:center 30%"></div><figcaption><b>ROCK MOVIE</b><span>Found rocks. Was thrilled. Ravi said they were "fine, I guess."</span></figcaption></figure>
+      <figure class="still reveal"><div class="pic"><img src="img/renfaire.jpg" alt="Four friends in renaissance faire costumes" loading="lazy" style="object-position:center 25%"></div><figcaption><b>RENAISSANCE MOVIE</b><span>Wore corsets and carried a sword in July. Bill told them they couldn't park the horse there.</span></figcaption></figure>
+      <figure class="still wide reveal"><div class="pic"><img src="img/apocalypse.jpg" alt="Edited photo of a friend standing in a flooded, ruined city" loading="lazy" style="object-position:30% center"></div><figcaption><b>APOCALYPSE MOVIE</b><span>Survived the end of the world. Still not as bleak as the red snake on a powder Saturday.</span></figcaption></figure>
     </div>
   </section>
 
@@ -410,10 +435,10 @@
     <div class="plot">
       <div>
         <div class="eyebrow reveal">The plot</div>
-        <h2 class="reveal">One Saturday.<br>One canyon.<br>One Ian.</h2>
-        <p class="reveal">It's Thanksgiving weekend. The pie is gone. The football is on repeat. Twenty-some minutes away, the Wasatch is sitting there doing what it does best.</p>
-        <p class="reveal">Only one man stands between a legendary day on the mountain and another afternoon of scrolling on the couch. His name is <strong>Ian</strong>. His best friend has done the unthinkable: <strong>built an entire website about it.</strong></p>
-        <p class="reveal">Now Ian must make the hardest decision of his life. Which is actually very easy. The answer is yes.</p>
+        <h2 class="reveal">Three coffees.<br>One canyon.<br>Zero bathrooms.</h2>
+        <p class="reveal">It's Thanksgiving weekend. The leftovers are gone. The coffee is already flowing, and we all know what that means: in roughly 47 minutes, somebody is going to need the <strong>Moonbeam bathroom</strong> very, very badly.</p>
+        <p class="reveal">Between here and there lies <strong>the Red Snake</strong>: a glowing, brake-lit serpent of Subarus coiled up the canyon. At the top, <strong>Bill</strong> is waiting to tell you that you can't park there. <strong>Ravi</strong> has already texted "no rush 🙂", which means there is a rush.</p>
+        <p class="reveal">Only one man can survive all of it with his dignity and his pants intact. His name is <strong>Ian</strong>. His best friend has built an entire website about it.</p>
       </div>
       <div class="frame reveal" aria-label="A skier carving through powder">
         <svg viewBox="0 0 600 251" preserveAspectRatio="xMidYMid slice">
@@ -438,7 +463,7 @@
             </g>
           </g>
         </svg>
-        <div class="cap">[ Ian, approximately two hours from now ]</div>
+        <div class="cap">[ Ian, approximately two hours and one bathroom stop from now ]</div>
       </div>
     </div>
   </section>
@@ -448,15 +473,18 @@
     <div class="eyebrow reveal">Cast</div>
     <h2 class="reveal">An all-star<br>lineup</h2>
     <div class="cast">
-      <div class="member reveal"><div class="emoji">🦸</div><h3>Ian</h3><div class="as">as The Reluctant Hero</div><p>A man of great talent and questionable Saturday priorities. Destined for powder.</p></div>
-      <div class="member reveal"><div class="emoji">🧑‍💻</div><h3>Reese</h3><div class="as">as The Friend Who Built A Website</div><p>Will not stop asking. Has already checked the snow report three times.</p></div>
-      <div class="member reveal"><div class="emoji">🏔️</div><h3>The Wasatch</h3><div class="as">as Itself</div><p>Classically trained. Has been preparing for this role for millions of years.</p></div>
-      <div class="member reveal villain"><div class="emoji">🛋️</div><h3>The Couch</h3><div class="as">as The Villain</div><p>Soft. Seductive. Ruthless. Has claimed many Saturdays before this one.</p></div>
-      <div class="member reveal"><div class="emoji">🍔</div><h3>Lodge Food</h3><div class="as">as The Reward</div><p>Overpriced and absolutely worth it after the third lap.</p></div>
+      <div class="member reveal"><div class="emoji">🦸</div><h3>Ian</h3><div class="as">as The Reluctant Hero</div><p>Talented. Handsome. Bladder of steel, colon of glass. Destined for powder.</p></div>
+      <div class="member reveal"><div class="emoji">🧑‍💻</div><h3>Reese</h3><div class="as">as The Guy Who Built A Website</div><p>Has refreshed the UDOT cams 40 times. Already on coffee number three. Godspeed.</p></div>
+      <div class="member reveal"><div class="emoji">🦺</div><h3>Bill</h3><div class="as">as Parking Enforcement</div><p>You can't park there. Or there. Has never once said where you CAN park.</p></div>
+      <div class="member reveal"><div class="emoji">🙂</div><h3>Ravi</h3><div class="as">as The Passive Aggressor</div><p>"Totally fine if you guys want to be late again." Has been at the lift for 40 minutes. Will mention it. Twice.</p></div>
+      <div class="member reveal villain"><div class="emoji">🐍</div><h3>The Red Snake</h3><div class="as">as The Villain</div><p>Nine miles of brake lights and regret. Feeds on hesitation. Grows every minute you spend on this website.</p></div>
+      <div class="member reveal"><div class="emoji">☕</div><h3>The Coffee</h3><div class="as">as The Instigator</div><p>Hot. Delicious. Starts a 45-minute countdown the second it hits.</p></div>
+      <div class="member reveal"><div class="emoji">🚽</div><h3>Moonbeam Bathroom</h3><div class="as">as The Sanctuary</div><p>Solitude's most important structure. Has saved more lives than ski patrol.</p></div>
+      <div class="member reveal villain"><div class="emoji">🛋️</div><h3>The Couch</h3><div class="as">as The Other Villain</div><p>Soft. Seductive. Ruthless. Has a bathroom three steps away, which is its only good argument.</p></div>
     </div>
     <div class="duo">
-      <figure class="still reveal"><span class="tag red">Deleted scene</span><div class="pic"><img src="img/couch.jpg" alt="Unimpressed selfie indoors against a purple wall" loading="lazy" style="object-position:center 40%"></div><figcaption><b>INDOOR SATURDAY</b><span>Test screening audiences hated this ending. It was cut. Do not make us film it again.</span></figcaption></figure>
-      <figure class="still reveal"><span class="tag">Craft services</span><div class="pic"><img src="img/craft-services.jpg" alt="A friend presenting a giant charcuterie spread" loading="lazy"></div><figcaption><b>CHEESE MOVIE</b><span>Proof this cast can commit to a project. Bring this energy to the lodge.</span></figcaption></figure>
+      <figure class="still reveal"><span class="tag red">Deleted scene</span><div class="pic"><img src="img/couch.jpg" alt="Unimpressed selfie indoors against a purple wall" loading="lazy" style="object-position:center 40%"></div><figcaption><b>INDOOR SATURDAY</b><span>Test audiences hated this ending. Ravi called it "an interesting choice." Do not make us film it again.</span></figcaption></figure>
+      <figure class="still reveal"><span class="tag">Craft services</span><div class="pic"><img src="img/craft-services.jpg" alt="A friend presenting a giant charcuterie spread" loading="lazy"></div><figcaption><b>CHEESE MOVIE</b><span>Proof this cast can commit to a project. Also proof of why the Moonbeam bathroom matters.</span></figcaption></figure>
     </div>
   </section>
 
@@ -470,7 +498,7 @@
       <div class="verdict reveal" id="verdict">
         <div class="stamp">DENIED</div>
         <div class="q" id="vq">Awaiting excuse...</div>
-        <div class="a" id="va">Tap one. Any one. They all end the same way.</div>
+        <div class="a" id="va">Tap one. Any one. They all end at the Moonbeam bathroom.</div>
         <div class="meter">
           <div class="meter-top"><span>Excuses destroyed</span><span id="meterTxt">0 / 0</span></div>
           <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
@@ -479,20 +507,46 @@
     </div>
   </section>
 
+  <!-- ============ RED SNAKE TRACKER ============ -->
+  <section id="snake">
+    <div class="eyebrow reveal" style="color:var(--ember)">Live traffic advisory</div>
+    <h2 class="reveal">The Red<br>Snake Tracker</h2>
+    <p class="lede reveal">The snake grows every second you stay on this page. The coffee is already in your system. Do the math, Ian.</p>
+    <div class="tracker">
+      <div class="panel reveal">
+        <h3>Current snake length</h3>
+        <div class="bignum"><span id="snakeMi">2.40</span> <small>miles of brake lights</small></div>
+        <div class="road"><div class="lights" id="lights"></div></div>
+        <div class="stat"><span>ETA to the lift</span><b id="snakeEta">39 min</b></div>
+        <div class="stat"><span>Time you've wasted reading this</span><b id="wasted">0s</b></div>
+        <div class="stat"><span>Bill's mood</span><b id="bill">Already mad</b></div>
+      </div>
+      <div class="panel reveal">
+        <h3>Pants risk level</h3>
+        <div class="risk low" id="risk">LOW</div>
+        <div class="riskbar"><div class="riskfill" id="riskFill"></div></div>
+        <div class="stat"><span>Moonbeam emergency in</span><b id="bowel">48 min</b></div>
+        <div class="cups" id="cups">☕</div>
+        <button class="btn btn-primary pour" id="pour">☕ Pour another cup</button>
+        <div class="advice" id="advice">One cup. You're fine. For now.</div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ SHOWTIMES ============ -->
   <section id="showtimes">
     <div class="eyebrow reveal">Showtimes</div>
     <h2 class="reveal">Now playing<br>in two canyons</h2>
-    <p class="lede reveal">Pick a theater. Every one of them is closer than you think.</p>
+    <p class="lede reveal">Pick a theater. Every one of them is behind a red snake.</p>
     <div class="shows" id="shows"></div>
-    <p class="fineprint reveal">Drive times are rough guesses from Sandy and do not account for canyon traffic, which gets worse every minute you spend reading this. Check <a href="https://cottonwoodcanyons.udot.utah.gov/" target="_blank" rel="noopener">UDOT Cottonwood Canyons</a> for road conditions and traction rules before rolling.</p>
+    <p class="fineprint reveal">Drive times are guesses from Sandy that assume the red snake is in a good mood. It never is. Check <a href="https://cottonwoodcanyons.udot.utah.gov/" target="_blank" rel="noopener">UDOT Cottonwood Canyons</a> for road conditions and traction rules before rolling.</p>
   </section>
 
   <!-- ============ TICKET ============ -->
   <section id="ticket" class="ticket-sec">
     <div class="eyebrow reveal">Final scene</div>
     <h2 class="reveal">Your ticket<br>is waiting</h2>
-    <figure class="still wardrobe reveal"><span class="tag">Wardrobe dept.</span><div class="pic"><img src="img/boat.jpg" alt="A friend on a boat in giant purple shield sunglasses and a shirt covered in faces" loading="lazy"></div><figcaption><b>GOGGLES: APPROVED</b><span>The look is already there. All that's missing is a mountain under it.</span></figcaption></figure>
+    <figure class="still wardrobe reveal"><span class="tag">Wardrobe dept.</span><div class="pic"><img src="img/boat.jpg" alt="A friend on a boat in giant purple shield sunglasses and a shirt covered in faces" loading="lazy"></div><figcaption><b>GOGGLES: APPROVED</b><span>The look is already there. Recommend darker pants, just in case.</span></figcaption></figure>
     <div class="ticket reveal">
       <div class="t-main">
         <div class="adm">ADMIT ONE</div>
@@ -501,8 +555,8 @@
           <div><small>Feature</small><b>Ski Movie Now</b></div>
           <div><small>Date</small><b id="tDate">Today</b></div>
           <div><small>Seat</small><b>Chairlift</b></div>
-          <div><small>Screen</small><b>The Wasatch</b></div>
-          <div><small>Runtime</small><b>All Day</b></div>
+          <div><small>Restroom</small><b>Moonbeam</b></div>
+          <div><small>Parking</small><b>Not There (Bill)</b></div>
           <div><small>Refunds</small><b>Never</b></div>
         </div>
       </div>
@@ -522,15 +576,15 @@
 <!-- ============ CREDITS ============ -->
 <footer>
   <div class="billing">
-    SPAULDING PICTURES in association with THE WASATCH FRONT presents a REESE production &nbsp;<b>"SKI MOVIE NOW"</b>&nbsp; starring <b>IAN</b> &nbsp; REESE &nbsp; THE MOUNTAIN &nbsp; and THE COUCH as itself &nbsp; casting by PEER PRESSURE &nbsp; music by WIND IN THE TREES &nbsp; costume design by WHATEVER IS IN THE GEAR BIN &nbsp; catering by THE LODGE &nbsp; executive producers MOTHER NATURE and HER SNOWSTORMS &nbsp; written and directed by <b>A FRIEND WHO REALLY WANTS TO GO SKIING</b>
+    SPAULDING PICTURES in association with THE MOONBEAM BATHROOM presents a REESE production &nbsp;<b>"SKI MOVIE NOW"</b>&nbsp; starring <b>IAN</b> &nbsp; REESE &nbsp; BILL as Parking Enforcement &nbsp; RAVI as Himself (no worries 🙂) &nbsp; and THE RED SNAKE as nine miles of brake lights &nbsp; coffee by WAY TOO MUCH OF IT &nbsp; costume design by WHATEVER PANTS SURVIVED &nbsp; parking coordinator BILL (you can't park there) &nbsp; emotional support by THE MOONBEAM BATHROOM &nbsp; written and directed by <b>A FRIEND WHO REALLY WANTS TO GO SKIING</b>
   </div>
   <div class="crawl">
     <b>SKI MOVIE NOW</b><br>
     In theaters (canyons) today only<br>
     Filmed on location in the Wasatch Mountains, Utah<br>
-    No Ians were harmed in the making of this website
+    No Ians were harmed in the making of this website. Several pants were.
   </div>
-  <div class="disclaimer">This is a fake movie and a very real invitation. Reviews are from imaginary critics who all agree with Reese. Ski within your ability, check the avalanche and road reports, and wear a helmet so we can do this again next weekend.</div>
+  <div class="disclaimer">This is a fake movie and a very real invitation. Reviews are from imaginary critics who all agree with Reese. Bill and Ravi are portrayed with love. Mostly. Ski within your ability, check the avalanche and road reports, and wear a helmet so we can do this again next weekend.</div>
 </footer>
 
 <!-- ============ FINALE ============ -->
@@ -538,14 +592,14 @@
   <canvas id="burst"></canvas>
   <div class="eyebrow">Ticket confirmed</div>
   <h2>ROLL<br>CREDITS</h2>
-  <p>Ian has chosen glory. History will remember this. Now tell Reese before he builds a second website.</p>
+  <p>Ian has chosen glory. Pack backup pants. Tell Reese before the snake gets any longer.</p>
   <ul class="checklist" id="checklist">
     <li>Skis or board</li>
-    <li>Boots</li>
     <li>Helmet + goggles</li>
-    <li>Gloves, layers, socks</li>
-    <li>Pass or ticket</li>
-    <li>Snacks for the car</li>
+    <li>Coffee (irresponsible amount)</li>
+    <li>Backup pants</li>
+    <li>A parking spot Bill hasn't found</li>
+    <li>A comeback for Ravi</li>
   </ul>
   <div class="btns">
     <a class="btn btn-primary" id="textBtn" href="#">💬 Text Reese "I'm in"</a>
@@ -568,7 +622,7 @@
   $('#tDate').textContent = md;
 
   /* ---------- ticker ---------- */
-  const tickerItems = ["Now playing: Ski Movie Now","Starring Ian","Today only","Rated P for Powder","\"Two poles way up\"","Showing in Little & Big Cottonwood","No refunds on regret","The couch cannot save you"];
+  const tickerItems = ["Now playing: Ski Movie Now","Starring Ian","Red Snake advisory in effect","Bill says you can't park there","Moonbeam bathroom: OPEN","Coffee status: flowing","Ravi: \"no worries if not 🙂\"","Rated P for Pants (at risk)","Pack backup pants"];
   $('#ticker').innerHTML = [...tickerItems,...tickerItems].map(t=>`<span>${t}</span>`).join('');
 
   /* ---------- snow ---------- */
@@ -664,8 +718,8 @@
       $('#slam').classList.add('show');
       $('#flash').classList.remove('go'); void $('#flash').offsetWidth; $('#flash').classList.add('go');
       $('#intro').classList.add('shake');
-    }, 10300));
-    timers.push(setTimeout(endIntro, 14200));
+    }, 12400));
+    timers.push(setTimeout(endIntro, 16300));
   });
   $('#skipBtn').addEventListener('click', endIntro);
 
@@ -687,23 +741,23 @@
     }
     const h = Math.floor(diff/36e5), m = Math.floor(diff%36e5/6e4), s = Math.floor(diff%6e4/1e3);
     $('#cdH').textContent = h; $('#cdM').textContent = String(m).padStart(2,'0'); $('#cdS').textContent = String(s).padStart(2,'0');
-    $('#cdLabel').textContent = n.getHours() < 9 ? 'of ski day left. First chair is calling.' : 'until last chair. Every second counts.';
+    $('#cdLabel').textContent = n.getHours() < 9 ? 'of ski day left. The snake is still small. GO.' : 'until last chair. The snake grows every second.';
     setTimeout(countdown, 1000);
   }
   countdown();
 
   /* ---------- excuse destroyer ---------- */
   const excuses = [
-    ["I'm tired.", "You can rest on the chairlift. It's a moving recliner with a view."],
-    ["It's too cold.", "Cold is just the mountain giving you a hug. Hand warmers cost two bucks. Regret is forever."],
-    ["I'm still full from Thanksgiving.", "Perfect. You're carb-loaded. Pro athletes call that preparation."],
-    ["I have stuff to do.", "The stuff will still be there tomorrow. This exact snow will not."],
-    ["Canyon traffic though.", "Then we leave now. Every minute you spend reading this, the line gets longer."],
-    ["My gear isn't ready.", "Throw it in the car. We'll sort it out in the parking lot like professionals."],
-    ["It's expensive.", "So is a streaming subscription you use to watch other people ski. Cut out the middleman."],
-    ["I'll go next weekend.", "Next-weekend Ian is a myth. Today Ian is a legend in the making."],
-    ["I'm not that good.", "Nobody on the mountain is watching you. They're all too busy having fun. Join them."],
-    ["The football game is on.", "It'll be on in the lodge. With fries. At altitude."],
+    ["I'm tired.", "That's what the coffee is for. Three cups, no breakfast. We'll deal with the consequences at Moonbeam."],
+    ["The traffic is gonna be insane.", "The red snake is a rite of passage. Bring a podcast, a bladder of steel and an empty Gatorade bottle you'll swear you didn't use."],
+    ["What if I have to poop?", "That is literally what the Moonbeam bathroom is for. It's warm. It's beautiful. It's the closest thing to church in the Wasatch."],
+    ["There's nowhere to park.", "Correct. Bill will tell you personally. We'll park somewhere Bill hasn't found yet."],
+    ["Ravi's gonna be weird about it.", "Ravi is gonna be weird about it either way. At least this way he's weird about it on a chairlift."],
+    ["I'm still full from Thanksgiving.", "Leftovers plus coffee plus a 9-mile red snake. Bold. We'll pack backup pants."],
+    ["It's too cold.", "Cold makes you clench. Clenching is a skill. You'll need it at mile six of the snake."],
+    ["My gear isn't ready.", "Throw it in the car. We'll sort it out in the lot until Bill makes us leave."],
+    ["It's expensive.", "The coffee was seven bucks. The Moonbeam bathroom is free. That's called value."],
+    ["I'll go next weekend.", "Next weekend the snake is longer, the coffee is weaker and Ravi will have something to say about it."],
   ];
   const killed = new Set();
   const chips = $('#chips');
@@ -732,10 +786,10 @@
 
   /* ---------- showtimes ---------- */
   const theaters = [
-    { name:"Snowbird", where:"Little Cottonwood Canyon · approx 25 min", note:"The big screen. Steep, deep, and the tram if it's spinning.", url:"https://www.snowbird.com/the-mountain/mountain-report/" },
-    { name:"Alta", where:"Little Cottonwood Canyon · approx 30 min", note:"The classic. Skiers only, so bring the planks.", url:"https://www.alta.com/conditions" },
-    { name:"Brighton", where:"Big Cottonwood Canyon · approx 40 min", note:"Laid back, great for park laps, snowboard friendly.", url:"https://www.brightonresort.com/conditions" },
-    { name:"Solitude", where:"Big Cottonwood Canyon · approx 40 min", note:"Lives up to the name. Shorter lines, big terrain.", url:"https://www.solitudemountain.com/the-mountain/mountain-report" },
+    { name:"Snowbird", where:"Little Cottonwood · approx 25 min + snake", note:"The big screen. Red snake rated 'biblical' on powder days. Bring snacks. Do not bring regret.", url:"https://www.snowbird.com/the-mountain/mountain-report/" },
+    { name:"Alta", where:"Little Cottonwood · approx 30 min + snake", note:"Skiers only. Parking situation: ask Bill. Actually, don't ask Bill.", url:"https://www.alta.com/conditions" },
+    { name:"Brighton", where:"Big Cottonwood · approx 40 min + snake", note:"Laid back and snowboard friendly. The snake over here is shorter but angrier.", url:"https://www.brightonresort.com/conditions" },
+    { name:"Solitude", where:"Big Cottonwood · approx 40 min + snake", note:"🚽 Home of the legendary Moonbeam bathroom. Recommended for heavy coffee drinkers.", url:"https://www.solitudemountain.com/the-mountain/mountain-report" },
   ];
   const slots = [9,10.5,12,13.5,15];
   const fmt = h => { const hh = Math.floor(h), mm = h%1 ? '30':'00'; return `${hh>12?hh-12:hh}:${mm} ${hh>=12?'PM':'AM'}`; };
@@ -749,9 +803,42 @@
       <a class="report" href="${t.url}" target="_blank" rel="noopener">Live snow report ↗</a>
     </div>`).join('');
 
+  /* ---------- red snake tracker ---------- */
+  $('#lights').innerHTML = Array(60).fill('<div class="car"><i></i><i></i></div>').join('');
+  const t0 = Date.now(); let cups = 1;
+  const moods = ["Already mad","Writing a ticket","Pointing at a sign","Pointing at you","\"You can't park there\"","Has called another Bill"];
+  function snakeTick(){
+    const sec = (Date.now()-t0)/1000;
+    const miles = 2.4 + sec*0.025;
+    const eta = Math.round(25 + miles*6);
+    const fuse = Math.max(6, 60 - (cups-1)*12);
+    $('#snakeMi').textContent = miles.toFixed(2);
+    $('#snakeEta').textContent = eta + ' min';
+    $('#wasted').textContent = sec < 60 ? Math.floor(sec)+'s' : Math.floor(sec/60)+'m '+Math.floor(sec%60)+'s';
+    $('#bill').textContent = moods[Math.min(moods.length-1, Math.floor(sec/25))];
+    $('#bowel').textContent = fuse + ' min';
+    const gap = eta - fuse; // positive = you will not make it
+    const r = $('#risk');
+    let cls, label, adv;
+    if (gap < -10){ cls='low'; label='LOW'; adv='You\'ll make it to Moonbeam. Probably. Leave now and keep it that way.'; }
+    else if (gap < 0){ cls='elev'; label='ELEVATED'; adv='It\'s gonna be close. Start the car. Stop reading.'; }
+    else if (gap < 15){ cls='crit'; label='CRITICAL'; adv='You will not make it to Moonbeam. Clench and pray. Ravi will hear about this.'; }
+    else { cls='brown'; label='CODE BROWN'; adv='Backup pants are no longer optional. Bill is not letting you park to change.'; }
+    r.className = 'risk '+cls; r.textContent = label; $('#advice').textContent = adv;
+    $('#riskFill').style.width = Math.max(6, Math.min(100, 50 + gap*2.2)) + '%';
+    setTimeout(snakeTick, 500);
+  }
+  snakeTick();
+  $('#pour').addEventListener('click', () => {
+    cups = Math.min(cups+1, 5);
+    $('#cups').textContent = '☕'.repeat(cups);
+    if (cups === 5){ $('#pour').textContent = '🚫 Barista cut you off'; $('#pour').disabled = true; }
+    if (ac) braam(0,.6,.15);
+  });
+
   /* ---------- the NO button does not want to be clicked ---------- */
   const no = $('#noBtn'), noMsg = $('#noMsg');
-  const taunts = ["Nope.","Try again.","Not today, Ian.","The button is skiing away from you.","Slippery, huh?","You're just making this longer.","Okay fine, it's a yes button now."];
+  const taunts = ["Nope.","Bill says you can't click there.","Ravi already said yes 🙂","The snake just grew another mile.","Slippery. Like the Moonbeam bathroom floor.","You're making this longer. Like the snake.","Okay fine, it's a yes button now."];
   let dodges = 0;
   function dodge(e){
     if (dodges >= taunts.length-1){
@@ -774,7 +861,7 @@
   /* ---------- YES: finale ---------- */
   const ua = navigator.userAgent;
   const smsSep = /iPhone|iPad|iPod|Macintosh/.test(ua) ? '&' : '?';
-  $('#textBtn').href = `sms:${smsSep}body=${encodeURIComponent("I'm in. SKI MOVIE NOW. 🎿 Pick me up.")}`;
+  $('#textBtn').href = `sms:${smsSep}body=${encodeURIComponent("I'm in. SKI MOVIE NOW. 🎿 Coffee's flowing. See you at the Moonbeam bathroom.")}`;
 
   const bc = $('#burst'), bx = bc.getContext('2d');
   let parts = [], bursting = false;
