@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKI MOVIE NOW</title>
+<meta name="description" content="A major motion picture starring Ian. Showing today only in Little and Big Cottonwood Canyon.">
+<meta property="og:title" content="SKI MOVIE NOW">
+<meta property="og:description" content="A major motion picture starring Ian. Today only. No refunds on regret.">
+<meta property="og:image" content="https://samurljackson.github.io/ski-movie-now/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#05070c;
+    --night:#0a1020;
+    --ice:#cfe9ff;
+    --glacier:#7cc4ff;
+    --deep:#1d4f91;
+    --amber:#ffb627;
+    --ember:#ff5a36;
+    --paper:#f4efe4;
+    --muted:#8ea2bd;
+    --display:"Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    --cond:"Oswald", "Arial Narrow", sans-serif;
+    --body:"Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--ink);color:var(--ice);font-family:var(--body);overflow-x:hidden;line-height:1.5}
+  body.locked{overflow:hidden;height:100vh}
+  a{color:inherit}
+
+  /* film grain + vignette */
+  .grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.09;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1s steps(6) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-5%,3%)}40%{transform:translate(4%,-6%)}60%{transform:translate(-3%,5%)}80%{transform:translate(6%,2%)}100%{transform:translate(0,0)}}
+  .vignette{position:fixed;inset:0;pointer-events:none;z-index:89;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+  /* ===== INTRO / TRAILER ===== */
+  #intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;transition:opacity 1.2s ease}
+  #intro.gone{opacity:0;pointer-events:none}
+  .bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000;z-index:3}
+  .bars::before{top:0}.bars::after{bottom:0}
+  .studio{font-family:var(--cond);letter-spacing:.5em;text-transform:uppercase;font-weight:300;color:var(--muted);font-size:clamp(11px,2.6vw,15px);margin-bottom:28px}
+  .studio b{color:var(--ice);font-weight:600}
+  .play{position:relative;width:110px;height:110px;border-radius:50%;border:2px solid var(--ice);background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform .25s, background .25s}
+  .play:hover{transform:scale(1.06);background:rgba(207,233,255,.08)}
+  .play::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(207,233,255,.35);animation:pulse 2s infinite}
+  @keyframes pulse{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+  .play svg{width:40px;height:40px;margin-left:6px;fill:var(--ice)}
+  .play-label{margin-top:22px;font-family:var(--display);font-size:24px;letter-spacing:.18em}
+  .sound-hint{margin-top:8px;font-size:12px;color:var(--muted);letter-spacing:.08em}
+  .skip{position:absolute;bottom:calc(11vh + 18px);right:22px;z-index:5;background:none;border:1px solid rgba(255,255,255,.25);color:var(--muted);font-family:var(--cond);letter-spacing:.2em;font-size:12px;padding:8px 14px;cursor:pointer;text-transform:uppercase}
+  .skip:hover{color:#fff;border-color:#fff}
+  #trailer{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:0 24px}
+  #trailer.on{display:flex}
+  .tline{position:absolute;font-family:var(--cond);font-weight:300;text-transform:uppercase;letter-spacing:.32em;font-size:clamp(18px,4.6vw,44px);color:#fff;opacity:0;text-align:center;width:90%;text-shadow:0 0 30px rgba(124,196,255,.35)}
+  .tline.show{animation:tline 2.3s ease forwards}
+  @keyframes tline{0%{opacity:0;transform:scale(1.08);filter:blur(6px)}18%{opacity:1;transform:scale(1);filter:blur(0)}75%{opacity:1}100%{opacity:0;transform:scale(.97)}}
+  .slam{position:absolute;font-family:var(--display);font-size:clamp(70px,19vw,260px);line-height:.85;color:#fff;opacity:0;text-align:center;letter-spacing:.02em}
+  .slam.show{animation:slam 3.2s cubic-bezier(.2,.9,.2,1) forwards}
+  .slam small{display:block;font-family:var(--cond);font-weight:300;font-size:clamp(12px,2.8vw,22px);letter-spacing:.6em;color:var(--glacier);margin-top:18px}
+  @keyframes slam{0%{opacity:0;transform:scale(2.6);filter:blur(12px)}9%{opacity:1;transform:scale(1);filter:blur(0)}12%{transform:scale(1.03)}15%{transform:scale(1)}85%{opacity:1}100%{opacity:1}}
+  .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+  .flash.go{animation:flash .5s ease-out}
+  @keyframes flash{0%{opacity:.9}100%{opacity:0}}
+  .shake{animation:shake .45s}
+  @keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+
+  /* ===== LAYOUT ===== */
+  main{position:relative;z-index:2}
+  section{position:relative;padding:110px 22px;max-width:1100px;margin:0 auto}
+  .eyebrow{font-family:var(--cond);text-transform:uppercase;letter-spacing:.42em;font-size:13px;color:var(--amber);margin-bottom:14px}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(48px,9vw,96px);line-height:.92;letter-spacing:.01em;color:#fff}
+  .lede{font-size:clamp(17px,2.3vw,21px);color:#c8d6e8;max-width:680px;margin-top:20px}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* marquee topbar */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,7,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,182,39,.25);overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center;transform:translateY(-100%);transition:transform .6s}
+  .topbar.show{transform:none}
+  .ticker{display:inline-flex;gap:46px;animation:tick 38s linear infinite;font-family:var(--cond);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
+  .ticker span::before{content:"✦";margin-right:46px;color:var(--glacier)}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* HERO */
+  .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:80px;max-width:none;overflow:hidden}
+  .mountains{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:-1;pointer-events:none}
+  .mountains svg{position:absolute;bottom:0;width:100%;height:100%}
+  .sky{position:absolute;inset:0;z-index:-2;background:
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(124,196,255,.20), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 70% 20%, rgba(29,79,145,.5), transparent 70%),
+      linear-gradient(#03050a, #0a1424 60%, #0e1f3a)}
+  .moon{position:absolute;top:13%;right:14%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#dbe9ff 60%,#9fb9df);box-shadow:0 0 80px 20px rgba(207,233,255,.25);z-index:-1}
+  .badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--cond);letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:var(--ink);background:var(--amber);padding:7px 16px 7px 14px;margin-bottom:26px}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 0 rgba(255,90,54,.7);animation:live 1.4s infinite}
+  @keyframes live{70%{box-shadow:0 0 0 10px rgba(255,90,54,0)}100%{box-shadow:0 0 0 0 rgba(255,90,54,0)}}
+  .title{font-family:var(--display);font-size:clamp(84px,22vw,300px);line-height:.8;color:#fff;letter-spacing:.01em;
+    background:linear-gradient(180deg,#fff 0%,#e4f2ff 45%,#7cc4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 10px 40px rgba(124,196,255,.35))}
+  .title span{display:block}
+  .starring{margin-top:22px;font-family:var(--cond);font-weight:300;text-transform:uppercase;letter-spacing:.5em;font-size:clamp(12px,2.4vw,18px);color:var(--ice)}
+  .starring b{font-weight:600;color:var(--amber)}
+  .tagline{margin-top:16px;font-style:italic;color:#b9c9de;font-size:clamp(16px,2.4vw,20px);max-width:620px}
+  .countdown{margin-top:38px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .cd{min-width:84px;padding:12px 10px 8px;border:1px solid rgba(207,233,255,.2);background:rgba(5,7,12,.55);backdrop-filter:blur(4px)}
+  .cd b{display:block;font-family:var(--display);font-size:46px;line-height:1;color:#fff}
+  .cd small{font-family:var(--cond);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .cd-label{margin-top:12px;font-family:var(--cond);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+  .hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:24px;letter-spacing:.12em;padding:14px 30px 11px;border:none;cursor:pointer;text-decoration:none;transition:transform .2s, box-shadow .2s, background .2s}
+  .btn-primary{background:var(--amber);color:var(--ink);box-shadow:0 10px 30px -8px rgba(255,182,39,.6)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px -10px rgba(255,182,39,.75)}
+  .btn-ghost{background:transparent;color:var(--ice);border:1px solid rgba(207,233,255,.4)}
+  .btn-ghost:hover{background:rgba(207,233,255,.08)}
+  .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--cond);font-size:11px;letter-spacing:.4em;color:var(--muted);text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translate(-50%,8px)}}
+
+  /* RATING CARD */
+  .rating{max-width:760px;margin:0 auto;border:3px solid #4bd37b;background:#0d3b20;color:#e9ffe9;padding:26px 26px 22px;text-align:center;font-family:var(--cond)}
+  .rating .r1{font-size:clamp(13px,2.4vw,17px);letter-spacing:.12em;text-transform:uppercase}
+  .rating .r2{font-family:var(--display);font-size:clamp(34px,6vw,54px);letter-spacing:.05em;margin:6px 0;color:#fff}
+  .rating .r3{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px;flex-wrap:wrap}
+  .rbox{border:2px solid #e9ffe9;font-family:var(--display);font-size:54px;width:72px;height:72px;display:grid;place-items:center;line-height:1}
+  .rtext{text-align:left;font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.35;max-width:380px}
+
+  /* REVIEWS */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:46px}
+  .review{border-top:1px solid rgba(255,182,39,.5);padding:22px 4px 6px}
+  .stars{color:var(--amber);letter-spacing:.2em;font-size:18px}
+  .review q{display:block;font-family:var(--display);font-size:30px;line-height:1.05;color:#fff;margin:10px 0 12px;quotes:"\201C" "\201D"}
+  .review cite{font-style:normal;font-family:var(--cond);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--muted)}
+  .laurels{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;margin-top:60px}
+  .laurel{display:flex;align-items:center;gap:6px;color:#e8d7a6}
+  .laurel svg{width:30px;height:62px;fill:none;stroke:#e8d7a6;stroke-width:1.4}
+  .laurel svg.r{transform:scaleX(-1)}
+  .laurel div{text-align:center;font-family:var(--cond);text-transform:uppercase;font-size:11px;letter-spacing:.2em;line-height:1.4;max-width:130px}
+  .laurel div b{display:block;font-size:14px;color:#fff;letter-spacing:.14em}
+
+  /* PLOT */
+  .plot{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .plot p{color:#c8d6e8;font-size:18px;margin-top:18px}
+  .plot p strong{color:#fff}
+  .frame{position:relative;aspect-ratio:2.39/1;background:#000;overflow:hidden;border:1px solid rgba(207,233,255,.15)}
+  .frame svg{width:100%;height:100%;display:block}
+  .frame .cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:var(--body);font-weight:600;font-size:14px;color:#fff;text-shadow:0 2px 6px #000}
+  .skier{animation:carve 6s ease-in-out infinite}
+  @keyframes carve{0%{transform:translate(-60px,-30px)}50%{transform:translate(260px,60px)}100%{transform:translate(560px,150px)}}
+  .powder{animation:puff 6s ease-in-out infinite}
+
+  /* CAST */
+  .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:44px}
+  .member{position:relative;padding:26px 20px 22px;background:linear-gradient(160deg,rgba(29,79,145,.35),rgba(5,7,12,.6));border:1px solid rgba(124,196,255,.18);overflow:hidden;transition:transform .3s, border-color .3s}
+  .member:hover{transform:translateY(-6px);border-color:rgba(255,182,39,.6)}
+  .member .emoji{font-size:44px;line-height:1}
+  .member h3{font-family:var(--display);font-weight:400;font-size:38px;color:#fff;margin-top:14px;line-height:1}
+  .member .as{font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--amber);margin-top:6px}
+  .member p{font-size:14px;color:#aebfd6;margin-top:10px}
+  .member.villain{background:linear-gradient(160deg,rgba(255,90,54,.22),rgba(5,7,12,.6));border-color:rgba(255,90,54,.3)}
+
+  /* EXCUSES */
+  .excuse-wrap{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:var(--body);font-size:15px;font-weight:600;padding:11px 16px;border-radius:999px;border:1px solid rgba(207,233,255,.3);background:rgba(5,7,12,.5);color:var(--ice);cursor:pointer;transition:all .2s;text-align:left}
+  .chip:hover{border-color:var(--amber);color:#fff}
+  .chip.dead{text-decoration:line-through;opacity:.4;border-color:rgba(255,90,54,.4)}
+  .chip.active{background:var(--amber);color:var(--ink);border-color:var(--amber);text-decoration:none;opacity:1}
+  .verdict{min-height:250px;border:1px solid rgba(255,182,39,.35);background:rgba(5,7,12,.65);padding:28px;position:relative}
+  .verdict .stamp{position:absolute;top:18px;right:18px;font-family:var(--display);font-size:24px;letter-spacing:.1em;color:var(--ember);border:3px solid var(--ember);padding:4px 10px 1px;transform:rotate(8deg) scale(1.6);opacity:0;transition:all .35s cubic-bezier(.2,1.6,.4,1)}
+  .verdict.hit .stamp{opacity:.92;transform:rotate(8deg) scale(1)}
+  .verdict .q{font-family:var(--cond);text-transform:uppercase;letter-spacing:.2em;font-size:13px;color:var(--muted)}
+  .verdict .a{font-family:var(--display);font-size:clamp(30px,4vw,42px);line-height:1.05;color:#fff;margin-top:14px;max-width:92%}
+  .meter{margin-top:26px}
+  .meter-top{display:flex;justify-content:space-between;font-family:var(--cond);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .meter-bar{height:10px;background:rgba(207,233,255,.12);margin-top:8px;overflow:hidden}
+  .meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--glacier),var(--amber),var(--ember));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+  /* SHOWTIMES */
+  .shows{margin-top:44px;border-top:1px solid rgba(207,233,255,.15)}
+  .show{display:grid;grid-template-columns:1.3fr 1fr auto;gap:18px;align-items:center;padding:22px 4px;border-bottom:1px solid rgba(207,233,255,.15)}
+  .show h3{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;color:#fff}
+  .show .where{font-family:var(--cond);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .show .note{font-size:14px;color:#aebfd6}
+  .times{display:flex;gap:8px;flex-wrap:wrap}
+  .time{font-family:var(--cond);font-size:14px;letter-spacing:.08em;padding:6px 10px;border:1px solid rgba(255,182,39,.5);color:var(--amber);text-decoration:none;white-space:nowrap}
+  .time.past{opacity:.3;text-decoration:line-through;border-color:rgba(207,233,255,.2);color:var(--muted)}
+  .report{font-family:var(--cond);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--glacier);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
+  .fineprint{margin-top:18px;font-size:13px;color:var(--muted)}
+
+  /* TICKET */
+  .ticket-sec{text-align:center;padding-bottom:140px}
+  .ticket{position:relative;max-width:640px;margin:46px auto 0;display:grid;grid-template-columns:1fr 150px;background:var(--paper);color:#1a1a1a;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6));transform:rotate(-1.5deg)}
+  .ticket::before,.ticket::after{content:"";position:absolute;right:138px;width:24px;height:24px;border-radius:50%;background:var(--ink)}
+  .ticket::before{top:-12px}.ticket::after{bottom:-12px}
+  .t-main{padding:28px 26px 24px;text-align:left;border-right:2px dashed #b9ad94}
+  .t-main .adm{font-family:var(--display);font-size:clamp(50px,10vw,78px);line-height:.85;color:#b3261e}
+  .t-main .who{font-family:var(--cond);font-size:16px;letter-spacing:.3em;text-transform:uppercase;margin-top:8px}
+  .t-main .who b{font-size:22px}
+  .t-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;font-family:var(--cond);text-transform:uppercase}
+  .t-rows small{display:block;font-size:10px;letter-spacing:.2em;color:#7a6f5c}
+  .t-rows b{font-size:16px;letter-spacing:.06em}
+  .t-stub{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;font-family:var(--display);color:#1a1a1a}
+  .t-stub .num{font-size:15px;letter-spacing:.15em;writing-mode:vertical-rl;transform:rotate(180deg)}
+  .barcode{width:84px;height:54px;margin-top:10px;background:repeating-linear-gradient(90deg,#1a1a1a 0 2px,transparent 2px 4px,#1a1a1a 4px 5px,transparent 5px 8px,#1a1a1a 8px 11px,transparent 11px 12px)}
+  .choice{margin-top:50px;display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:90px;position:relative}
+  .yes{font-size:34px;padding:18px 44px 14px}
+  .no{font-family:var(--body);font-size:14px;padding:10px 16px;background:transparent;color:var(--muted);border:1px solid rgba(142,162,189,.4);cursor:pointer;transition:transform .18s ease;position:relative}
+  .no-msg{display:block;margin-top:22px;min-height:24px;font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--ember)}
+
+  /* FINALE OVERLAY */
+  #finale{position:fixed;inset:0;z-index:120;background:rgba(3,5,10,.985);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px;overflow:hidden}
+  #finale.on{display:flex;animation:fadein .6s ease}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  #finale h2{font-size:clamp(60px,15vw,170px)}
+  #finale p{margin-top:16px;color:#c8d6e8;font-size:18px;max-width:520px}
+  #finale .btns{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  #burst{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .checklist{margin:26px auto 0;text-align:left;display:inline-block;font-family:var(--cond);letter-spacing:.12em;text-transform:uppercase;font-size:15px;color:var(--ice)}
+  .checklist li{list-style:none;padding:4px 0;opacity:0;transform:translateX(-14px);transition:all .4s}
+  .checklist li.in{opacity:1;transform:none}
+  .checklist li::before{content:"✓";color:var(--amber);margin-right:12px}
+
+  /* CREDITS */
+  footer{position:relative;z-index:2;text-align:center;padding:80px 22px 120px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.24em;color:var(--muted);font-size:12px;line-height:2.2}
+  footer .billing{font-family:var(--cond);font-weight:300;font-size:clamp(11px,2vw,14px);letter-spacing:.06em;line-height:1.5;color:#7f93ad;max-width:820px;margin:0 auto 40px}
+  footer .billing b{color:#c3d3e8;font-weight:600}
+  footer .crawl b{color:var(--ice);letter-spacing:.3em}
+  footer .disclaimer{margin-top:40px;font-size:10px;letter-spacing:.14em;text-transform:none;color:#5f7290;line-height:1.7}
+
+  @media (max-width:820px){
+    .plot,.excuse-wrap{grid-template-columns:1fr}
+    .show{grid-template-columns:1fr;gap:10px}
+    .ticket{grid-template-columns:1fr 96px}
+    .ticket::before,.ticket::after{right:84px}
+    .t-rows{grid-template-columns:repeat(2,1fr)}
+    .cd{min-width:70px}.cd b{font-size:38px}
+    .moon{width:60px;height:60px;right:10%}
+    section{padding:90px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .grain,.ticker,.skier,.scrollcue{animation:none}
+  }
+</style>
+</head>
+<body class="locked">
+
+<div class="grain"></div>
+<div class="vignette"></div>
+<canvas id="snow"></canvas>
+
+<!-- ============ TRAILER INTRO ============ -->
+<div id="intro" class="bars">
+  <div id="gate">
+    <div class="studio">Spaulding Pictures <b>&amp;</b> The Wasatch present</div>
+    <button class="play" id="playBtn" aria-label="Play trailer">
+      <svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>
+    </button>
+    <div class="play-label">Play Trailer</div>
+    <div class="sound-hint">🔊 Sound on, Ian.</div>
+  </div>
+  <div id="trailer">
+    <div class="flash" id="flash"></div>
+    <div class="tline" data-t="0">In a world</div>
+    <div class="tline" data-t="2100">where the snow is falling</div>
+    <div class="tline" data-t="4200">and the couch is calling</div>
+    <div class="tline" data-t="6300">one man</div>
+    <div class="tline" data-t="8100">must make a choice</div>
+    <div class="slam" id="slam">SKI<br>MOVIE<br>NOW<small>Starring Ian</small></div>
+  </div>
+  <button class="skip" id="skipBtn">Skip trailer ›</button>
+</div>
+
+<!-- ============ TOP MARQUEE ============ -->
+<div class="topbar" id="topbar">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="sky"></div>
+    <div class="moon"></div>
+    <div class="mountains">
+      <svg viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4c7d"/><stop offset="1" stop-color="#0b1830"/></linearGradient>
+          <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16325a"/><stop offset="1" stop-color="#070f1f"/></linearGradient>
+          <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1d36"/><stop offset="1" stop-color="#05070c"/></linearGradient>
+        </defs>
+        <path fill="url(#m1)" d="M0 330 L120 250 L210 290 L330 150 L420 230 L520 120 L610 210 L700 160 L820 260 L930 110 L1040 220 L1150 170 L1260 260 L1360 200 L1440 240 L1440 600 L0 600Z"/>
+        <path fill="#e8f3ff" opacity=".85" d="M330 150 L300 186 L318 182 L332 196 L350 176 L368 186Z M520 120 L488 160 L508 154 L522 170 L540 150 L560 162Z M930 110 L896 152 L918 146 L934 164 L952 142 L972 156Z"/>
+        <path fill="url(#m2)" d="M0 420 L140 330 L260 380 L380 280 L500 360 L640 260 L760 350 L880 300 L1000 380 L1120 290 L1260 370 L1360 320 L1440 350 L1440 600 L0 600Z"/>
+        <path fill="url(#m3)" d="M0 500 L180 430 L360 480 L540 420 L720 470 L900 430 L1080 480 L1260 440 L1440 470 L1440 600 L0 600Z"/>
+        <g fill="#04060b">
+          <path d="M80 520 l14 -40 l14 40z M100 525 l12 -32 l12 32z M1300 505 l15 -44 l15 44z M1322 512 l12 -30 l12 30z M1360 510 l13 -38 l13 38z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="badge reveal"><i></i>Now playing · <span id="todayStr">today only</span></div>
+    <h1 class="title reveal"><span>SKI MOVIE</span><span>NOW</span></h1>
+    <div class="starring reveal">A film starring <b>Ian</b></div>
+    <p class="tagline reveal">The mountain is ready. The canyon is open. The only thing missing is you.</p>
+
+    <div class="reveal">
+      <div class="countdown" id="countdown">
+        <div class="cd"><b id="cdH">0</b><small>hrs</small></div>
+        <div class="cd"><b id="cdM">00</b><small>min</small></div>
+        <div class="cd"><b id="cdS">00</b><small>sec</small></div>
+      </div>
+      <div class="cd-label" id="cdLabel">until last chair</div>
+    </div>
+
+    <div class="hero-cta reveal">
+      <a href="#ticket" class="btn btn-primary">🎟 Get your ticket</a>
+      <a href="#excuses" class="btn btn-ghost">I have excuses</a>
+    </div>
+    <div class="scrollcue">Scroll</div>
+  </section>
+
+  <!-- ============ RATING ============ -->
+  <section style="padding-top:40px;padding-bottom:40px">
+    <div class="rating reveal">
+      <div class="r1">The following preview has been approved for</div>
+      <div class="r2">ALL IANS</div>
+      <div class="r1">by the Society of People Who Would Rather Be Skiing</div>
+      <div class="r3">
+        <div class="rbox">P</div>
+        <div class="rtext">Rated P for <b>Powder</b>. Contains intense face shots, strong lodge snacks, mild peer pressure and scenes of extreme fun.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews">
+    <div class="eyebrow reveal">Critics are losing it</div>
+    <h2 class="reveal">"The ski movie<br>of the season."</h2>
+    <div class="reviews">
+      <div class="review reveal"><div class="stars">★★★★★</div><q>I laughed. I cried. I caught an edge.</q><cite>The Chairlift Gazette</cite></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><q>Ian's best performance since the last time he said yes.</q><cite>Reese, your friend</cite></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><q>Two poles way up.</q><cite>Lodge Fries Quarterly</cite></div>
+      <div class="review reveal"><div class="stars">★☆☆☆☆</div><q>Honestly I'll miss him. Devastating.</q><cite>The Couch</cite></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><q>Thank you for not wasting me.</q><cite>Your Knees, while they still work</cite></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><q>You will not remember the Saturday you stayed home.</q><cite>Future Ian</cite></div>
+    </div>
+    <div class="laurels reveal">
+      <div class="laurel"><svg viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg><div>Official selection<b>Sundance Couch Fest</b>Rejected</div><svg class="r" viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg></div>
+      <div class="laurel"><svg viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg><div>Winner<b>Best Saturday</b>of the Year</div><svg class="r" viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg></div>
+      <div class="laurel"><svg viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg><div>Nominee<b>Most Leftovers</b>Burned Off</div><svg class="r" viewBox="0 0 30 62"><path d="M26 60C10 50 4 34 8 4M8 14c-6 0-7-6-7-6s6-1 7 6zM7 26c-6 1-7-5-7-5s6-2 7 5zM9 38c-6 2-8-4-8-4s6-2 8 4zM13 49c-5 3-8-2-8-2s5-3 8 2z"/></svg></div>
+    </div>
+  </section>
+
+  <!-- ============ PLOT ============ -->
+  <section id="plot">
+    <div class="plot">
+      <div>
+        <div class="eyebrow reveal">The plot</div>
+        <h2 class="reveal">One Saturday.<br>One canyon.<br>One Ian.</h2>
+        <p class="reveal">It's Thanksgiving weekend. The pie is gone. The football is on repeat. Twenty-some minutes away, the Wasatch is sitting there doing what it does best.</p>
+        <p class="reveal">Only one man stands between a legendary day on the mountain and another afternoon of scrolling on the couch. His name is <strong>Ian</strong>. His best friend has done the unthinkable: <strong>built an entire website about it.</strong></p>
+        <p class="reveal">Now Ian must make the hardest decision of his life. Which is actually very easy. The answer is yes.</p>
+      </div>
+      <div class="frame reveal" aria-label="A skier carving through powder">
+        <svg viewBox="0 0 600 251" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="fs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3f2"/><stop offset="1" stop-color="#e9f4ff"/></linearGradient>
+          </defs>
+          <rect width="600" height="251" fill="url(#fs)"/>
+          <path d="M0 120 L80 70 L160 100 L260 30 L340 90 L430 50 L520 100 L600 70 L600 251 L0 251Z" fill="#c9def3"/>
+          <path d="M0 160 L600 70 L600 251 L0 251Z" fill="#ffffff"/>
+          <path d="M-40 150 Q 150 140 260 190 T 640 260" fill="none" stroke="#d6e6f6" stroke-width="3" stroke-dasharray="2 6"/>
+          <g class="skier">
+            <g class="powder" fill="#fff" opacity=".9">
+              <circle cx="-14" cy="20" r="10"/><circle cx="-26" cy="14" r="7"/><circle cx="-34" cy="24" r="6"/><circle cx="-22" cy="28" r="8"/>
+            </g>
+            <g transform="rotate(18)">
+              <rect x="-22" y="26" width="46" height="3" rx="1.5" fill="#1a1a1a"/>
+              <path d="M-4 26 L2 8 L8 26" stroke="#1d4f91" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <rect x="-4" y="-6" width="12" height="16" rx="4" fill="#ff5a36"/>
+              <circle cx="2" cy="-12" r="5.5" fill="#1a1a1a"/>
+              <rect x="-1" y="-14" width="8" height="3" rx="1" fill="#ffb627"/>
+              <path d="M-4 0 L-16 14 M8 0 L20 12" stroke="#333" stroke-width="1.6"/>
+            </g>
+          </g>
+        </svg>
+        <div class="cap">[ Ian, approximately two hours from now ]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAST ============ -->
+  <section id="cast">
+    <div class="eyebrow reveal">Cast</div>
+    <h2 class="reveal">An all-star<br>lineup</h2>
+    <div class="cast">
+      <div class="member reveal"><div class="emoji">🦸</div><h3>Ian</h3><div class="as">as The Reluctant Hero</div><p>A man of great talent and questionable Saturday priorities. Destined for powder.</p></div>
+      <div class="member reveal"><div class="emoji">🧑‍💻</div><h3>Reese</h3><div class="as">as The Friend Who Built A Website</div><p>Will not stop asking. Has already checked the snow report three times.</p></div>
+      <div class="member reveal"><div class="emoji">🏔️</div><h3>The Wasatch</h3><div class="as">as Itself</div><p>Classically trained. Has been preparing for this role for millions of years.</p></div>
+      <div class="member reveal villain"><div class="emoji">🛋️</div><h3>The Couch</h3><div class="as">as The Villain</div><p>Soft. Seductive. Ruthless. Has claimed many Saturdays before this one.</p></div>
+      <div class="member reveal"><div class="emoji">🍔</div><h3>Lodge Food</h3><div class="as">as The Reward</div><p>Overpriced and absolutely worth it after the third lap.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ EXCUSE DESTROYER ============ -->
+  <section id="excuses">
+    <div class="eyebrow reveal">Interactive feature</div>
+    <h2 class="reveal">The Excuse<br>Destroyer™</h2>
+    <p class="lede reveal">Go ahead, Ian. Pick an excuse. We've seen them all.</p>
+    <div class="excuse-wrap">
+      <div class="chips reveal" id="chips"></div>
+      <div class="verdict reveal" id="verdict">
+        <div class="stamp">DENIED</div>
+        <div class="q" id="vq">Awaiting excuse...</div>
+        <div class="a" id="va">Tap one. Any one. They all end the same way.</div>
+        <div class="meter">
+          <div class="meter-top"><span>Excuses destroyed</span><span id="meterTxt">0 / 0</span></div>
+          <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOWTIMES ============ -->
+  <section id="showtimes">
+    <div class="eyebrow reveal">Showtimes</div>
+    <h2 class="reveal">Now playing<br>in two canyons</h2>
+    <p class="lede reveal">Pick a theater. Every one of them is closer than you think.</p>
+    <div class="shows" id="shows"></div>
+    <p class="fineprint reveal">Drive times are rough guesses from Sandy and do not account for canyon traffic, which gets worse every minute you spend reading this. Check <a href="https://cottonwoodcanyons.udot.utah.gov/" target="_blank" rel="noopener">UDOT Cottonwood Canyons</a> for road conditions and traction rules before rolling.</p>
+  </section>
+
+  <!-- ============ TICKET ============ -->
+  <section id="ticket" class="ticket-sec">
+    <div class="eyebrow reveal">Final scene</div>
+    <h2 class="reveal">Your ticket<br>is waiting</h2>
+    <div class="ticket reveal">
+      <div class="t-main">
+        <div class="adm">ADMIT ONE</div>
+        <div class="who">Guest: <b>Ian</b></div>
+        <div class="t-rows">
+          <div><small>Feature</small><b>Ski Movie Now</b></div>
+          <div><small>Date</small><b id="tDate">Today</b></div>
+          <div><small>Seat</small><b>Chairlift</b></div>
+          <div><small>Screen</small><b>The Wasatch</b></div>
+          <div><small>Runtime</small><b>All Day</b></div>
+          <div><small>Refunds</small><b>Never</b></div>
+        </div>
+      </div>
+      <div class="t-stub">
+        <div class="num">No. 000001</div>
+        <div class="barcode"></div>
+      </div>
+    </div>
+    <div class="choice">
+      <button class="btn btn-primary yes" id="yesBtn">I'M IN 🎿</button>
+      <button class="no" id="noBtn">No thanks</button>
+    </div>
+    <span class="no-msg" id="noMsg"></span>
+  </section>
+</main>
+
+<!-- ============ CREDITS ============ -->
+<footer>
+  <div class="billing">
+    SPAULDING PICTURES in association with THE WASATCH FRONT presents a REESE production &nbsp;<b>"SKI MOVIE NOW"</b>&nbsp; starring <b>IAN</b> &nbsp; REESE &nbsp; THE MOUNTAIN &nbsp; and THE COUCH as itself &nbsp; casting by PEER PRESSURE &nbsp; music by WIND IN THE TREES &nbsp; costume design by WHATEVER IS IN THE GEAR BIN &nbsp; catering by THE LODGE &nbsp; executive producers MOTHER NATURE and HER SNOWSTORMS &nbsp; written and directed by <b>A FRIEND WHO REALLY WANTS TO GO SKIING</b>
+  </div>
+  <div class="crawl">
+    <b>SKI MOVIE NOW</b><br>
+    In theaters (canyons) today only<br>
+    Filmed on location in the Wasatch Mountains, Utah<br>
+    No Ians were harmed in the making of this website
+  </div>
+  <div class="disclaimer">This is a fake movie and a very real invitation. Reviews are from imaginary critics who all agree with Reese. Ski within your ability, check the avalanche and road reports, and wear a helmet so we can do this again next weekend.</div>
+</footer>
+
+<!-- ============ FINALE ============ -->
+<div id="finale" role="dialog" aria-modal="true" aria-label="Ticket confirmed">
+  <canvas id="burst"></canvas>
+  <div class="eyebrow">Ticket confirmed</div>
+  <h2>ROLL<br>CREDITS</h2>
+  <p>Ian has chosen glory. History will remember this. Now tell Reese before he builds a second website.</p>
+  <ul class="checklist" id="checklist">
+    <li>Skis or board</li>
+    <li>Boots</li>
+    <li>Helmet + goggles</li>
+    <li>Gloves, layers, socks</li>
+    <li>Pass or ticket</li>
+    <li>Snacks for the car</li>
+  </ul>
+  <div class="btns">
+    <a class="btn btn-primary" id="textBtn" href="#">💬 Text Reese "I'm in"</a>
+    <button class="btn btn-ghost" id="closeFinale">Back to the movie</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ---------- helpers ---------- */
+  const $ = s => document.querySelector(s);
+  const now = () => new Date();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- dates ---------- */
+  const d = now();
+  const dayName = d.toLocaleDateString('en-US',{weekday:'long'});
+  const md = d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  $('#todayStr').textContent = `Today only · ${dayName} ${md}`;
+  $('#tDate').textContent = md;
+
+  /* ---------- ticker ---------- */
+  const tickerItems = ["Now playing: Ski Movie Now","Starring Ian","Today only","Rated P for Powder","\"Two poles way up\"","Showing in Little & Big Cottonwood","No refunds on regret","The couch cannot save you"];
+  $('#ticker').innerHTML = [...tickerItems,...tickerItems].map(t=>`<span>${t}</span>`).join('');
+
+  /* ---------- snow ---------- */
+  const cv = $('#snow'), cx = cv.getContext('2d');
+  let W, H, flakes = [], intensity = 1;
+  const DPR = Math.min(devicePixelRatio || 1, 2);
+  function size(){ W = innerWidth; H = innerHeight; cv.width = W*DPR; cv.height = H*DPR; cx.setTransform(DPR,0,0,DPR,0,0); }
+  size(); addEventListener('resize', size);
+  const makeFlake = (top) => ({ x: Math.random()*W, y: top ? -10 : Math.random()*H, r: Math.random()*2.4+.6, s: Math.random()*.9+.35, w: Math.random()*Math.PI*2, o: Math.random()*.6+.35 });
+  const baseCount = () => Math.round(Math.min(220, W*H/7000));
+  for (let i=0;i<baseCount();i++) flakes.push(makeFlake(false));
+  let wind = 0;
+  function snow(){
+    cx.clearRect(0,0,W,H);
+    const target = Math.round(baseCount()*intensity);
+    while (flakes.length < target) flakes.push(makeFlake(true));
+    if (flakes.length > target + 20) flakes.length = target;
+    wind += (Math.sin(Date.now()/4000)*.6 - wind)*.01;
+    for (const f of flakes){
+      f.y += f.s*(1+intensity*.4); f.w += .01; f.x += Math.sin(f.w)*.4 + wind;
+      if (f.y > H+5){ f.y = -5; f.x = Math.random()*W; }
+      if (f.x > W+5) f.x = -5; if (f.x < -5) f.x = W+5;
+      cx.globalAlpha = f.o; cx.beginPath(); cx.arc(f.x,f.y,f.r,0,Math.PI*2); cx.fillStyle = '#fff'; cx.fill();
+    }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(snow);
+  }
+  if (!reduced) snow();
+  // more snow the further you scroll. it's building to a storm.
+  addEventListener('scroll', () => {
+    const p = scrollY / Math.max(1, document.body.scrollHeight - innerHeight);
+    intensity = 1 + p*1.6;
+  }, {passive:true});
+
+  /* ---------- trailer audio (WebAudio, no files) ---------- */
+  let ac;
+  function braam(at = 0, dur = 3.2, gainMax = .5){
+    if (!ac) return;
+    const t = ac.currentTime + at;
+    const master = ac.createGain(); master.gain.setValueAtTime(0,t);
+    master.gain.linearRampToValueAtTime(gainMax, t+.06);
+    master.gain.exponentialRampToValueAtTime(.001, t+dur);
+    const lp = ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(2400,t); lp.frequency.exponentialRampToValueAtTime(180,t+dur);
+    master.connect(lp); lp.connect(ac.destination);
+    [43.65,43.9,65.4,87.3,87.6,130.8].forEach((f,i)=>{
+      const o = ac.createOscillator(); o.type = i%2 ? 'sawtooth':'square';
+      o.frequency.setValueAtTime(f,t); o.frequency.linearRampToValueAtTime(f*.985,t+dur);
+      const g = ac.createGain(); g.gain.value = i<2 ? .5 : .22;
+      o.connect(g); g.connect(master); o.start(t); o.stop(t+dur);
+    });
+    // sub thump
+    const s = ac.createOscillator(); s.type='sine'; s.frequency.setValueAtTime(90,t); s.frequency.exponentialRampToValueAtTime(30,t+.6);
+    const sg = ac.createGain(); sg.gain.setValueAtTime(.9,t); sg.gain.exponentialRampToValueAtTime(.001,t+.9);
+    s.connect(sg); sg.connect(ac.destination); s.start(t); s.stop(t+1);
+  }
+  function tick(at){
+    if (!ac) return;
+    const t = ac.currentTime + at;
+    const o = ac.createOscillator(); o.type='triangle'; o.frequency.value = 1400;
+    const g = ac.createGain(); g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+.08);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.1);
+  }
+  function drone(){
+    if (!ac) return;
+    const t = ac.currentTime;
+    const g = ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.08,t+3); g.gain.linearRampToValueAtTime(.12,t+9.5); g.gain.linearRampToValueAtTime(0,t+10.2);
+    g.connect(ac.destination);
+    [55,82.4,110.2].forEach(f=>{ const o = ac.createOscillator(); o.type='sine'; o.frequency.value=f; o.connect(g); o.start(t); o.stop(t+10.5); });
+  }
+
+  /* ---------- trailer sequence ---------- */
+  let timers = [], ended = false;
+  function endIntro(){
+    if (ended) return; ended = true;
+    timers.forEach(clearTimeout);
+    $('#intro').classList.add('gone');
+    document.body.classList.remove('locked');
+    $('#topbar').classList.add('show');
+    setTimeout(()=>{ $('#intro').style.display='none'; }, 1300);
+    revealCheck();
+  }
+  $('#playBtn').addEventListener('click', () => {
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+    $('#gate').style.display = 'none';
+    $('#trailer').classList.add('on');
+    drone();
+    document.querySelectorAll('.tline').forEach(el => {
+      const t = +el.dataset.t;
+      timers.push(setTimeout(()=>{ el.classList.add('show'); tick(0); }, t));
+    });
+    timers.push(setTimeout(()=>{
+      braam(0, 3.4, .55);
+      $('#slam').classList.add('show');
+      $('#flash').classList.remove('go'); void $('#flash').offsetWidth; $('#flash').classList.add('go');
+      $('#intro').classList.add('shake');
+    }, 10300));
+    timers.push(setTimeout(endIntro, 14200));
+  });
+  $('#skipBtn').addEventListener('click', endIntro);
+
+  /* ---------- scroll reveal ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  function revealCheck(){ document.querySelectorAll('.reveal').forEach(el => io.observe(el)); }
+
+  /* ---------- countdown to last chair (4:00 PM local) ---------- */
+  function countdown(){
+    const n = now();
+    const last = new Date(n); last.setHours(16,0,0,0);
+    let diff = last - n;
+    if (diff <= 0){
+      $('#countdown').innerHTML = '<div class="cd" style="min-width:auto;padding:14px 22px"><b style="font-size:30px">LAST CHAIR HAS PASSED</b><small>The sequel opens tomorrow at first chair</small></div>';
+      $('#cdLabel').textContent = 'Same movie. Same Ian. Tomorrow.';
+      return;
+    }
+    const h = Math.floor(diff/36e5), m = Math.floor(diff%36e5/6e4), s = Math.floor(diff%6e4/1e3);
+    $('#cdH').textContent = h; $('#cdM').textContent = String(m).padStart(2,'0'); $('#cdS').textContent = String(s).padStart(2,'0');
+    $('#cdLabel').textContent = n.getHours() < 9 ? 'of ski day left. First chair is calling.' : 'until last chair. Every second counts.';
+    setTimeout(countdown, 1000);
+  }
+  countdown();
+
+  /* ---------- excuse destroyer ---------- */
+  const excuses = [
+    ["I'm tired.", "You can rest on the chairlift. It's a moving recliner with a view."],
+    ["It's too cold.", "Cold is just the mountain giving you a hug. Hand warmers cost two bucks. Regret is forever."],
+    ["I'm still full from Thanksgiving.", "Perfect. You're carb-loaded. Pro athletes call that preparation."],
+    ["I have stuff to do.", "The stuff will still be there tomorrow. This exact snow will not."],
+    ["Canyon traffic though.", "Then we leave now. Every minute you spend reading this, the line gets longer."],
+    ["My gear isn't ready.", "Throw it in the car. We'll sort it out in the parking lot like professionals."],
+    ["It's expensive.", "So is a streaming subscription you use to watch other people ski. Cut out the middleman."],
+    ["I'll go next weekend.", "Next-weekend Ian is a myth. Today Ian is a legend in the making."],
+    ["I'm not that good.", "Nobody on the mountain is watching you. They're all too busy having fun. Join them."],
+    ["The football game is on.", "It'll be on in the lodge. With fries. At altitude."],
+  ];
+  const killed = new Set();
+  const chips = $('#chips');
+  excuses.forEach(([q,a],i) => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = q;
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.chip.active').forEach(c => { c.classList.remove('active'); c.classList.add('dead'); });
+      b.classList.remove('dead'); b.classList.add('active');
+      killed.add(i);
+      const v = $('#verdict'); v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit');
+      $('#vq').textContent = `Excuse: "${q}"`;
+      $('#va').textContent = a;
+      $('#meterTxt').textContent = `${killed.size} / ${excuses.length}`;
+      $('#meterFill').style.width = (killed.size/excuses.length*100)+'%';
+      if (killed.size === excuses.length){
+        $('#vq').textContent = 'Excuse inventory: empty';
+        $('#va').innerHTML = 'Zero excuses remaining. You know what to do. <a href="#ticket" style="color:var(--amber)">Get your ticket ↓</a>';
+        v.querySelector('.stamp').textContent = 'OUT OF EXCUSES';
+      }
+      if (ac) braam(0,.9,.18);
+    });
+    chips.appendChild(b);
+  });
+  $('#meterTxt').textContent = `0 / ${excuses.length}`;
+
+  /* ---------- showtimes ---------- */
+  const theaters = [
+    { name:"Snowbird", where:"Little Cottonwood Canyon · approx 25 min", note:"The big screen. Steep, deep, and the tram if it's spinning.", url:"https://www.snowbird.com/the-mountain/mountain-report/" },
+    { name:"Alta", where:"Little Cottonwood Canyon · approx 30 min", note:"The classic. Skiers only, so bring the planks.", url:"https://www.alta.com/conditions" },
+    { name:"Brighton", where:"Big Cottonwood Canyon · approx 40 min", note:"Laid back, great for park laps, snowboard friendly.", url:"https://www.brightonresort.com/conditions" },
+    { name:"Solitude", where:"Big Cottonwood Canyon · approx 40 min", note:"Lives up to the name. Shorter lines, big terrain.", url:"https://www.solitudemountain.com/the-mountain/mountain-report" },
+  ];
+  const slots = [9,10.5,12,13.5,15];
+  const fmt = h => { const hh = Math.floor(h), mm = h%1 ? '30':'00'; return `${hh>12?hh-12:hh}:${mm} ${hh>=12?'PM':'AM'}`; };
+  const curH = d.getHours() + d.getMinutes()/60;
+  $('#shows').innerHTML = theaters.map(t => `
+    <div class="show reveal">
+      <div><h3>${t.name}</h3><div class="where">${t.where}</div></div>
+      <div><div class="note">${t.note}</div>
+        <div class="times" style="margin-top:10px">${slots.map(s=>`<a href="#ticket" class="time ${s+1.5<curH?'past':''}">${fmt(s)}</a>`).join('')}</div>
+      </div>
+      <a class="report" href="${t.url}" target="_blank" rel="noopener">Live snow report ↗</a>
+    </div>`).join('');
+
+  /* ---------- the NO button does not want to be clicked ---------- */
+  const no = $('#noBtn'), noMsg = $('#noMsg');
+  const taunts = ["Nope.","Try again.","Not today, Ian.","The button is skiing away from you.","Slippery, huh?","You're just making this longer.","Okay fine, it's a yes button now."];
+  let dodges = 0;
+  function dodge(e){
+    if (dodges >= taunts.length-1){
+      no.textContent = "Fine. YES 🎿"; no.style.transform = 'none';
+      no.classList.add('btn','btn-primary'); no.style.fontSize = '22px';
+      noMsg.textContent = taunts[taunts.length-1];
+      no.onclick = celebrate; return;
+    }
+    e && e.preventDefault();
+    const range = Math.min(innerWidth*.38, 220);
+    const x = (Math.random()*2-1)*range, y = (Math.random()*2-1)*90;
+    no.style.transform = `translate(${x}px,${y}px) rotate(${(Math.random()*30-15).toFixed(0)}deg)`;
+    noMsg.textContent = taunts[dodges++];
+    if (dodges > 2) no.style.fontSize = Math.max(9, 14 - dodges) + 'px';
+  }
+  no.addEventListener('mouseenter', dodge);
+  no.addEventListener('touchstart', dodge, {passive:false});
+  no.addEventListener('click', e => { if (dodges < taunts.length-1) dodge(e); });
+
+  /* ---------- YES: finale ---------- */
+  const ua = navigator.userAgent;
+  const smsSep = /iPhone|iPad|iPod|Macintosh/.test(ua) ? '&' : '?';
+  $('#textBtn').href = `sms:${smsSep}body=${encodeURIComponent("I'm in. SKI MOVIE NOW. 🎿 Pick me up.")}`;
+
+  const bc = $('#burst'), bx = bc.getContext('2d');
+  let parts = [], bursting = false;
+  function celebrate(){
+    $('#finale').classList.add('on');
+    if (ac) { braam(0,3,.5); } else { try { ac = new (window.AudioContext||window.webkitAudioContext)(); braam(0,3,.5);} catch(e){} }
+    bc.width = innerWidth*DPR; bc.height = innerHeight*DPR; bx.setTransform(DPR,0,0,DPR,0,0);
+    const cols = ['#ffffff','#cfe9ff','#7cc4ff','#ffb627','#ff5a36'];
+    for (let i=0;i<260;i++){
+      const a = Math.random()*Math.PI*2, sp = Math.random()*11+3;
+      parts.push({x:innerWidth/2,y:innerHeight/2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-4,r:Math.random()*4+2,c:cols[i%cols.length],life:1,rot:Math.random()*6,flake:Math.random()<.5});
+    }
+    if (!bursting){ bursting = true; burst(); }
+    intensity = 4;
+    document.querySelectorAll('#checklist li').forEach((li,i)=> setTimeout(()=>li.classList.add('in'), 500 + i*220));
+  }
+  function burst(){
+    bx.clearRect(0,0,innerWidth,innerHeight);
+    parts = parts.filter(p => p.life > 0);
+    for (const p of parts){
+      p.vy += .18; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.life -= .006; p.rot += .1;
+      bx.globalAlpha = Math.max(0,p.life); bx.fillStyle = p.c; bx.strokeStyle = p.c;
+      if (p.flake){
+        bx.save(); bx.translate(p.x,p.y); bx.rotate(p.rot); bx.lineWidth = 1.5; bx.beginPath();
+        for (let k=0;k<3;k++){ bx.moveTo(-p.r*1.6,0); bx.lineTo(p.r*1.6,0); bx.rotate(Math.PI/3); }
+        bx.stroke(); bx.restore();
+      } else { bx.fillRect(p.x,p.y,p.r,p.r*1.6); }
+    }
+    bx.globalAlpha = 1;
+    if (parts.length) requestAnimationFrame(burst); else bursting = false;
+  }
+  $('#yesBtn').addEventListener('click', celebrate);
+  $('#closeFinale').addEventListener('click', () => { $('#finale').classList.remove('on'); intensity = 1.5; });
+
+  // if someone deep-links past the intro
+  if (location.hash && location.hash !== '#top') endIntro();
+})();
+</script>
+</body>
+</html>
